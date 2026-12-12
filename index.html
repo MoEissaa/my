@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف | أحمد & سارة</title>
+
+  <!-- خطوط عربية أنيقة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- أيقونات FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --card-white: #ffffff;
+      --gold: #b88e44;
+      --gold-light: #e5cfa3;
+      --text-dark: #2c2623;
+      --text-muted: #6e645d;
+      --rose: #9e5a63;
+      --shadow: 0 15px 40px rgba(44, 38, 35, 0.08);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(160deg, #fbf8f3 0%, #f2e8da 100%);
+      color: var(--text-dark);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    .arabic-calligraphy {
+      font-family: 'Amiri', serif;
+    }
+
+    /* شريط علوي عائم للموسيقى والتنقل */
+    .top-bar {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      max-width: 780px;
+      margin: 14px auto 0;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(184, 142, 68, 0.25);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .music-btn {
+      background: linear-gradient(135deg, var(--gold), #9c742e);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 15px rgba(184, 142, 68, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 820px;
+      margin: 24px auto 60px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card-white);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(184, 142, 68, 0.16);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* إطار زخرفي ناعم */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgba(184, 142, 68, 0.28);
+      border-radius: calc(var(--radius) - 8px);
+      pointer-events: none;
+    }
+
+    /* الهيرو والبسملة */
+    .hero {
+      text-align: center;
+      padding-top: 44px;
+      padding-bottom: 44px;
+    }
+
+    .basmala {
+      font-size: 1.55rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .subtitle-top {
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .couple-names {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .couple-names span.amp {
+      color: var(--rose);
+      margin: 0 10px;
+      font-style: italic;
+    }
+
+    .wedding-date-badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 8px 24px;
+      background: #fdf8ef;
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* معرض الصور المتحرك تلقائياً */
+    .slideshow-wrapper {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 26px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 1.1s ease, transform 5s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      padding: 28px 20px 16px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+      color: #fff;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .slide-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    /* العناوين الداخلية */
+    .section-title {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title h2 {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--text-dark);
+    }
+
+    .section-title .divider {
+      width: 70px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 8px auto 0;
+    }
+
+    /* نص الدعوة وأسماء الأمهات */
+    .invitation-text {
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .parents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .parent-box {
+      background: #fcf9f4;
+      border: 1px solid rgba(184, 142, 68, 0.22);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .parent-box .role {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .parent-box .name {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* العداد التنازلي */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .time-box {
+      background: linear-gradient(180deg, #fffdf9, #f7efe2);
+      border: 1px solid rgba(184, 142, 68, 0.25);
+      border-radius: 16px;
+      padding: 16px 8px;
+      text-align: center;
+    }
+
+    .time-box .num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .time-box .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* تفاصيل القاعة واللوكيشن */
+    .venue-card {
+      text-align: center;
+    }
+
+    .venue-details {
+      background: #fcf9f4;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(184, 142, 68, 0.2);
+    }
+
+    .venue-name {
+      font-family: 'Amiri', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .venue-address {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    .venue-time {
+      font-weight: 700;
+      color: var(--rose);
+      font-size: 0.98rem;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 270px;
+      border: 0;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #9a712b);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(184, 142, 68, 0.28);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #189d49);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-dark);
+      border: 1.5px solid var(--gold);
+    }
+
+    /* نموذج تأكيد الحضور والتهاني */
+    .rsvp-form {
+      display: grid;
+      gap: 14px;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid #dfd5c7;
+      background: #fcfaf7;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .wishes-list {
+      max-width: 580px;
+      margin: 26px auto 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .wish-item {
+      background: #fcf9f4;
+      border-right: 4px solid var(--gold);
+      padding: 14px 16px;
+      border-radius: 12px;
+    }
+
+    .wish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    .wish-status {
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #efe5d4;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .wish-text {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 40px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+      .slideshow-wrapper {
+        height: 310px;
+      }
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card {
+        padding: 26px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- عنصر صوتي اختياري (ضع رابط ملف MP3 للموسيقى هنا) -->
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="13._Helm_Seneen.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- شريط علوي -->
+  <header class="top-bar">
+    <button class="music-btn" id="musicToggle" type="button">
+      <i class="fa-solid fa-music"></i>
+      <span id="musicText">تشغيل الموسيقى</span>
+    </button>
+
+    <nav class="nav-links">
+      <a href="#story">الدعوة</a>
+      <a href="#countdown">العد التنازلي</a>
+      <a href="#location">القاعة</a>
+      <a href="#rsvp">تأكيد الحضور</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- بطاقة الترحيب ومعرض الصور المتحرك -->
+    <section class="card hero">
+      <div class="basmala arabic-calligraphy">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <p class="subtitle-top">يسعدنا تشريفكم ومشاركتنا فرحتنا الكبرى</p>
+
+      <h1 class="couple-names">
+        <span id="groomName">أحمد</span>
+        <span class="amp">&amp;</span>
+        <span id="brideName">سارة</span>
+      </h1>
+
+      <div class="wedding-date-badge" id="formattedDate">
+        الجمعة • 25 ديسمبر 2026
+      </div>
+
+      <!-- صور العريس والعروس تتحرك تلقائياً -->
+      <div class="slideshow-wrapper" id="slideshow">
+        <div class="slide active">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="صورة العريس والعروس 1">
+          <div class="slide-caption">بداية حكاية عمر تُكتب بالحب والمودة</div>
+        </div>
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80" alt="صورة العريس والعروس 2">
+          <div class="slide-caption">خطواتنا الأولى نحو بيت يملؤه السكينة والفرح</div>
+        </div>
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80" alt="صورة العريس والعروس 3">
+          <div class="slide-caption">فرحتنا تكتمل بحضوركم ودعواتكم الطيبة</div>
+        </div>
+
+        <div class="slide-dots" id="slideDots"></div>
+      </div>
+    </section>
+
+    <!-- نص الدعوة وأسماء الأمهات -->
+    <section class="card" id="story">
+      <div class="section-title">
+        <h2>دعوة محبة وفرح</h2>
+        <div class="divider"></div>
+      </div>
+
+      <p class="invitation-text">
+        «وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً»
+        <br><br>
+        بكل مشاعر البهجة والسرور، تتشرف أسرتا العروسين بدعوتكم لحضور حفل زفاف نجليهما
+        <strong id="coupleInline">أحمد وسارة</strong>، لتشاركونا أسعد لحظات العمر.
+      </p>
+
+      <div class="parents-grid">
+        <div class="parent-box">
+          <div class="role">والدة العريس</div>
+          <div class="name" id="groomMother">الأستاذة / هدى محمود</div>
+        </div>
+        <div class="parent-box">
+          <div class="role">والدة العروس</div>
+          <div class="name" id="brideMother">الأستاذة / منى عبد الرحمن</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- العداد التنازلي -->
+    <section class="card" id="countdown">
+      <div class="section-title">
+        <h2>متبقي على الفرح</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="num" id="days">00</div>
+          <div class="label">يوم</div>
+        </div>
+        <div class="time-box">
+          <div class="num" id="hours">00</div>
+          <div class="label">ساعة</div>
+        </div>
+        <div class="time-box">
+          <div class="num" id="minutes">00</div>
+          <div class="label">دقيقة</div>
+        </div>
+        <div class="time-box">
+          <div class="num" id="seconds">00</div>
+          <div class="label">ثانية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- لوكيشن القاعة وواتساب العريس -->
+    <section class="card venue-card" id="location">
+      <div class="section-title">
+        <h2>مكان وتوقيت الحفل</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="venue-details">
+        <div class="venue-name" id="venueName">قاعة اللؤلؤة الكبرى للمناسبات</div>
+        <div class="venue-address" id="venueAddress">كورنيش النيل - بجوار فندق السلام</div>
+        <div class="venue-time" id="venueTime">يبدأ الاستقبال الساعة 8:00 مساءً</div>
+      </div>
+
+      <!-- خريطة مضمنة (يمكن تغيير إحداثياتها حسب القاعة) -->
+      <iframe
+        id="mapFrame"
+        class="map-frame"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=30.0444,31.2357&hl=ar&z=15&output=embed">
+      </iframe>
+
+      <div class="actions-row">
+        <a id="mapsLink" href="https://maps.google.com/?q=30.0444,31.2357" target="_blank" rel="noopener" class="btn btn-gold">
+          <i class="fa-solid fa-location-dot"></i>
+          فتح اللوكيشن على الخريطة
+        </a>
+
+        <a id="whatsappLink" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <i class="fa-brands fa-whatsapp"></i>
+          تواصل مع العريس واتساب
+        </a>
+
+        <button type="button" id="calendarBtn" class="btn btn-outline">
+          <i class="fa-regular fa-calendar-plus"></i>
+          حفظ في التقويم
+        </button>
+      </div>
+    </section>
+
+    <!-- تأكيد الحضور وإرسال التبريكات -->
+    <section class="card" id="rsvp">
+      <div class="section-title">
+        <h2>تأكيد الحضور والتهاني</h2>
+        <div class="divider"></div>
+      </div>
+
+      <form class="rsvp-form" id="rsvpForm">
+        <div class="form-group">
+          <label for="guestName">الاسم الكريم</label>
+          <input type="text" id="guestName" placeholder="اكتب اسمك هنا..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="attendance">حالة الحضور</label>
+          <select id="attendance">
+            <option value="سأحضر بإذن الله">سأحضر بإذن الله</option>
+            <option value="سأحضر مع مرافق">سأحضر مع مرافق</option>
+            <option value="أعتذر لظرف طارئ">أعتذر لظرف طارئ</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="wishMessage">كلمة أو تهنئة للعروسين</label>
+          <textarea id="wishMessage" rows="3" placeholder="ألف مبروك للعروسين، بارك الله لكما..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold">
+          <i class="fa-solid fa-heart"></i>
+          إرسال التأكيد والتهنئة
+        </button>
+      </form>
+
+      <div class="wishes-list" id="wishesList"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    صُمم بكل حب لمشاركة فرحة <span id="footerCouple">أحمد &amp; سارة</span> • نتطلع لرؤيتكم
+  </footer>
+
+  <script>
+    // ==========================================
+    // بيانات الدعوة (عدّل هذه القيم بسهولة)
+    // ==========================================
+    const WEDDING_CONFIG = {
+      groomName: "أحمد",
+      brideName: "سارة",
+      groomMother: "الأستاذة / هدى محمود",
+      brideMother: "الأستاذة / منى عبد الرحمن",
+      // صيغة التاريخ: YYYY-MM-DDTHH:mm:ss
+      weddingDateISO: "2026-12-25T20:00:00",
+      formattedDateText: "الجمعة • 25 ديسمبر 2026",
+      venueName: "قاعة اللؤلؤة الكبرى للمناسبات",
+      venueAddress: "كورنيش النيل - بجوار فندق السلام",
+      venueTimeText: "يبدأ الاستقبال الساعة 8:00 مساءً",
+      // إحداثيات القاعة على الخريطة
+      lat: 30.0444,
+      lng: 31.2357,
+      // رقم واتساب العريس بالصيغة الدولية بدون أصفار بادئة أو + (مثال مصر: 201012345678)
+      groomWhatsapp: "201000000000"
+    };
+
+    // تعبئة البيانات في الصفحة
+    document.title = `دعوة زفاف | ${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName}`;
+    document.getElementById("groomName").textContent = WEDDING_CONFIG.groomName;
+    document.getElementById("brideName").textContent = WEDDING_CONFIG.brideName;
+    document.getElementById("coupleInline").textContent = `${WEDDING_CONFIG.groomName} و${WEDDING_CONFIG.brideName}`;
+    document.getElementById("footerCouple").textContent = `${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName}`;
+    document.getElementById("formattedDate").textContent = WEDDING_CONFIG.formattedDateText;
+    document.getElementById("groomMother").textContent = WEDDING_CONFIG.groomMother;
+    document.getElementById("brideMother").textContent = WEDDING_CONFIG.brideMother;
+    document.getElementById("venueName").textContent = WEDDING_CONFIG.venueName;
+    document.getElementById("venueAddress").textContent = WEDDING_CONFIG.venueAddress;
+    document.getElementById("venueTime").textContent = WEDDING_CONFIG.venueTimeText;
+
+    // ضبط الخريطة ورابط اللوكيشن
+    const mapUrlEmbed = `https://maps.google.com/maps?q=${WEDDING_CONFIG.lat},${WEDDING_CONFIG.lng}&hl=ar&z=15&output=embed`;
+    const mapUrlExternal = `https://maps.google.com/?q=${WEDDING_CONFIG.lat},${WEDDING_CONFIG.lng}`;
+    document.getElementById("mapFrame").src = mapUrlEmbed;
+    document.getElementById("mapsLink").href = mapUrlExternal;
+
+    // ضبط رابط واتساب العريس
+    const waMessage = encodeURIComponent(
+      `ألف مبروك يا ${WEDDING_CONFIG.groomName} ويا ${WEDDING_CONFIG.brideName}! أؤكد حضوري لحفل الزفاف في ${WEDDING_CONFIG.venueName}.`
+    );
+    document.getElementById("whatsappLink").href = `https://wa.me/${WEDDING_CONFIG.groomWhatsapp}?text=${waMessage}`;
+
+    // ==========================================
+    // حركة الصور التلقائية (Slideshow)
+    // ==========================================
+    const slides = document.querySelectorAll(".slide");
+    const dotsContainer = document.getElementById("slideDots");
+    const slideshowEl = document.getElementById("slideshow");
+    let currentSlide = 0;
+    let slideInterval;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.className = `dot ${idx === 0 ? "active" : ""}`;
+      dot.setAttribute("aria-label", `صورة ${idx + 1}`);
+      dot.addEventListener("click", () => {
+        goToSlide(idx);
+        restartSlideshow();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll(".dot");
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove("active");
+      dots[currentSlide].classList.remove("active");
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add("active");
+      dots[currentSlide].classList.add("active");
+    }
+
+    function startSlideshow() {
+      slideInterval = setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 3800);
+    }
+
+    function restartSlideshow() {
+      clearInterval(slideInterval);
+      startSlideshow();
+    }
+
+    slideshowEl.addEventListener("mouseenter", () => clearInterval(slideInterval));
+    slideshowEl.addEventListener("mouseleave", startSlideshow);
+    startSlideshow();
+
+    // ==========================================
+    // العداد التنازلي
+    // ==========================================
+    const targetDate = new Date(WEDDING_CONFIG.weddingDateISO).getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ==========================================
+    // حفظ الموعد في التقويم (.ics)
+    // ==========================================
+    document.getElementById("calendarBtn").addEventListener("click", () => {
+      const start = new Date(WEDDING_CONFIG.weddingDateISO);
+      const end = new Date(start.getTime() + 4 * 60 * 60 * 1000);
+
+      const formatICSDate = (d) =>
+        d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "BEGIN:VEVENT",
+        `DTSTART:${formatICSDate(start)}`,
+        `DTEND:${formatICSDate(end)}`,
+        `SUMMARY:حفل زفاف ${WEDDING_CONFIG.groomName} و${WEDDING_CONFIG.brideName}`,
+        `LOCATION:${WEDDING_CONFIG.venueName} - ${WEDDING_CONFIG.venueAddress}`,
+        "DESCRIPTION:دعوة لحضور حفل الزفاف ومشاركتنا الفرحة",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "wedding-invitation.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // ==========================================
+    // تشغيل وإيقاف الموسيقى
+    // ==========================================
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicText = document.getElementById("musicText");
+    let isPlaying = false;
+
+    musicToggle.addEventListener("click", () => {
+      if (!bgMusic.querySelector("source") && !bgMusic.src) {
+        alert("يمكنك إضافة رابط ملف صوتي (MP3) داخل وسم <audio> في الكود لتشغيل الموسيقى.");
+        return;
+      }
+
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicText.textContent = "إيقاف الموسيقى";
+        }).catch(() => {});
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        musicText.textContent = "تشغيل الموسيقى";
+      }
+    });
+
+    // ==========================================
+    // تأكيد الحضور والتهاني
+    // ==========================================
+    const rsvpForm = document.getElementById("rsvpForm");
+    const wishesList = document.getElementById("wishesList");
+
+    const defaultWishes = [
+      {
+        name: "عائلة عيسي",
+        status: "سأحضر بإذن الله",
+        message: "ألف مبروك للعروسين، ربنا يجمع بينكما في خير ويبارك في حياتكما."
+      }
+    ];
+
+    function renderWish(item) {
+      const div = document.createElement("div");
+      div.className = "wish-item";
+      div.innerHTML = `
+        <div class="wish-header">
+          <strong>${escapeHTML(item.name)}</strong>
+          <span class="wish-status">${escapeHTML(item.status)}</span>
+        </div>
+        ${item.message ? `<p class="wish-text">${escapeHTML(item.message)}</p>` : ""}
+      `;
+      wishesList.prepend(div);
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[m]));
+    }
+
+    defaultWishes.forEach(renderWish);
+
+    rsvpForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const status = document.getElementById("attendance").value;
+      const message = document.getElementById("wishMessage").value.trim();
+
+      if (!name) return;
+
+      renderWish({ name, status, message });
+      rsvpForm.reset();
+      alert("تم تسجيل تأكيد حضورك وتهنئتك بنجاح، نورتونا!");
+    });
+
+    // ==========================================
+    // ظهور البطاقات تدريجياً عند التمرير
+    // ==========================================
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".card").forEach((card) => observer.observe(card));
+  </script>
+</body>
+</html>
